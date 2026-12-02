@@ -100,7 +100,7 @@
           </div></div>
         ${howCard()}
       </div>
-      <div class="stack">${plan ? result(c, r, plan, st) : `<div class="card">${UI.empty("users", "아직 짝 순환 계획이 없어요", "짝 방식과 기간을 정하고 ‘짝 순환 계획 만들기’를 누르면, 모든 학생이 한 번씩 짝이 되는 순서와 자리 바꾸는 날을 계산해 드려요.")}</div>`}</div>
+      <div class="stack">${plan && plan.rounds && plan.rounds.length ? result(c, r, plan, st) : `<div class="card">${UI.empty("users", "아직 짝 순환 계획이 없어요", "짝 방식과 기간을 정하고 ‘짝 순환 계획 만들기’를 누르면, 모든 학생이 한 번씩 짝이 되는 순서와 자리 바꾸는 날을 계산해 드려요.")}</div>`}</div>
     </div>`;
   }
 
@@ -183,9 +183,12 @@
 
   async function generate(c) {
     const r = cfg(c), st = Room.stuList(c), map = SM.roomMap(c.layout);
+    if (st.length < 2) return UI.toast("학생이 2명 이상이어야 짝 순환을 만들 수 있어요", "err");
+    if (st.length > map.seats.length) return UI.toast("자리보다 학생이 많아요. 교실 설계에서 자리를 늘려 주세요.", "err");
     const rr = Engine.roundRobin(st, r.mode, { separate: c.rules.separate, together: c.rules.together });
+    if (!rr.rounds.length) return UI.toast("짝을 만들 수 있는 학생이 부족해요", "err");
     const days = schoolDays(r), sched = schedule(days, rr.rounds.length, r.snapMonday);
-    if (sched.length < rr.rounds.length) return UI.toast("등교일이 부족해요. 기간을 늘려 주세요.", "err");
+    if (!days.length || sched.length < rr.rounds.length) return UI.toast("등교일이 부족해요. 기간을 늘려 주세요.", "err");
     running = true; progress = 0; UI.renderPage();
     try {
       const opts = rotOpts(c, r.mode);
@@ -206,6 +209,7 @@
     render, schoolDays, schedule, src,
     headActions(c) {
       const p = c.rotation && c.rotation.plan; if (!p) return "";
+      if (!p.rounds || !p.rounds.length) return "";
       return `<div class="actions"><button class="btn btn-soft" data-act="rot-kids">${icon("users")}학생용 출력물</button><button class="btn" data-act="rot-print">${icon("printer")}인쇄</button><button class="btn" data-act="rot-csv">${icon("download")}CSV</button></div>`;
     },
     change(el) {
@@ -248,7 +252,7 @@
         c.room.cur = { assign: U.clone(rd.assign), layout: U.clone(p.layout), at: Date.now(), label: `짝 순환 ${i + 1}회 (${short(rd.start)})`, src: "rot-" + i };
         Store.commit(); UI.go("room"); UI.toast(`${i + 1}회 자리를 교실 자리로 불러왔어요`);
       },
-      "rot-kids"() { const c = Store.cls; PlanPrint.dialog(c, src(c)); },
+      "rot-kids"() { const c = Store.cls; if (!c.rotation || !c.rotation.plan || !c.rotation.plan.rounds.length) return; PlanPrint.dialog(c, src(c)); },
       "rot-print"() {
         const c = Store.cls, p = c.rotation.plan, byId = Room.byId(c);
         if (!p) return UI.toast("먼저 짝 순환 계획을 만들어 주세요", "info");

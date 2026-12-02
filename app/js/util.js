@@ -41,7 +41,8 @@
 
   /* CSV */
   U.csv = (rows) => "﻿" + rows.map((r) => r.map((c) => {
-    const s = String(c ?? "");
+    let s = String(c ?? "");
+    if (typeof c !== "number" && /^[=+\-@\t\r]/.test(s)) s = "'" + s; // 엑셀 수식 주입(CSV injection) 차단
     return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }).join(",")).join("\r\n");
   U.parseTable = (text) => {

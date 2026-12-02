@@ -52,8 +52,21 @@
     if (!s || !Array.isArray(s.classes) || !s.classes.length) return defaultState();
     s.settings = Object.assign({ theme: "light", pin: "", studentView: false, startStudent: false, lastSnapAt: 0, autoLockMin: 10 }, s.settings || {});
     const base = newClass();
+    s.classes = s.classes.filter((c) => c && typeof c === "object" && !Array.isArray(c));
+    if (!s.classes.length) return defaultState();
+    const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
     s.classes.forEach((c) => {
-      for (const k of Object.keys(base)) if (c[k] === undefined) c[k] = U.clone(base[k]);
+      for (const k of Object.keys(base)) {
+        const want = base[k];
+        if (c[k] === undefined || (Array.isArray(want) && !Array.isArray(c[k])) || (isObj(want) && !isObj(c[k])) || (typeof want === "string" && typeof c[k] !== "string")) c[k] = U.clone(want);
+      }
+      if (!c.id) c.id = U.uid("c");
+      c.students = c.students.filter((st) => isObj(st) && st.id && typeof st.name === "string");
+      c.students.forEach((st) => { st.gender = st.gender === "F" ? "F" : "M"; if (st.no != null) st.no = String(st.no); });
+      if (c.rotation !== null && !isObj(c.rotation)) c.rotation = null;
+      if (c.plan !== null && !isObj(c.plan)) c.plan = null;
+      ["separate", "together", "fixed", "zones"].forEach((k) => { if (c.rules && !Array.isArray(c.rules[k])) c.rules[k] = []; });
+      ["history"].forEach((k) => { if (c.room && !Array.isArray(c.room[k])) c.room[k] = []; });
       c.layout = Object.assign(defaultLayout(), c.layout);
       if (c.layout.autoFit === undefined) c.layout.autoFit = !c.layout.touched;
       c.room.opts = Object.assign({}, base.room.opts, c.room.opts);
@@ -294,7 +307,9 @@
       if (s && s.type === "jjakkung-class" && s.class) {
         // 한 학급만 가져오기
         const c = s.class; c.id = U.uid("c");
-        this.state.classes.push(c); this.state.currentClassId = c.id;
+        const checked = normalize({ version: 1, currentClassId: c.id, classes: [c], settings: {} }).classes[0]; // 먼저 검증
+        checked.id = c.id;
+        this.state.classes.push(checked); this.state.currentClassId = checked.id;
         this.state = normalize(this.state);
         this.saveNow(); this.emit("render");
         return "class";

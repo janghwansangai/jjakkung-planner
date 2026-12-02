@@ -10,15 +10,6 @@
   UI.render();
   // 시작 시 백업 (마지막 백업 후 6시간 이상 지났으면)
   if (Date.now() - (Store.state.settings.lastSnapAt || 0) > 6 * 3600 * 1000 && Store.state.classes.some((c) => c.students.length)) Store.snapshot("시작 시 자동 백업");
-  // 오류 신고 위젯: data-button="false"인데도 위젯 CSS(.fab{display:flex})가 hidden을 덮어써 떠 있는 버튼이 보이는 문제 보완
-  const hideBugFab = () => {
-    for (const el of document.body.children) {
-      const fab = el.shadowRoot && el.shadowRoot.querySelector(".fab");
-      if (fab && fab.hidden) { fab.style.display = "none"; return true; }
-    }
-    return false;
-  };
-  if (!hideBugFab()) { let n = 0; const t = setInterval(() => { if (hideBugFab() || ++n > 40) clearInterval(t); }, 250); }
   // 웹앱(PWA) 오프라인 지원
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !Store.Platform.isDesktop) {
     navigator.serviceWorker.register("sw.js").catch(() => {});

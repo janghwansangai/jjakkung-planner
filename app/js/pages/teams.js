@@ -115,12 +115,12 @@
         t.leader = t.leader === el.dataset.sid ? null : el.dataset.sid; Store.commit();
       },
       print() {
-        const c = Store.cls, set = cur(c), bmap = byId();
+        const c = Store.cls, set = cur(c), bmap = byId(); if (!set) return UI.toast("먼저 팀을 편성해 주세요", "info");
         const body = `<div class="board-cols">${set.teams.map((t, i) => `<div class="team"><div class="team-head"><span class="dot" style="background:${COLORS[i % COLORS.length]}"></span><b>${esc(t.name)}</b><span class="badge">${t.members.length}명</span></div><div class="team-body">${t.members.map((id) => bmap.get(id)).filter(Boolean).map((s) => UI.chip(s, { extra: t.leader === s.id ? " <b style='color:var(--leader)'>팀장</b>" : "" })).join("")}</div></div>`).join("")}</div>`;
         UI.print(UI.printPage(`${c.name} · ${set.name}`, U.fmtDate(Date.now(), false), body), U.fname(c.name, "팀편성", /^팀편성/.test(set.name.replace(/\s/g, "")) ? "" : set.name));
       },
       csv() {
-        const c = Store.cls, set = cur(c), bmap = byId(); const rows = [["팀", "번호", "이름", "성별", "팀장"]];
+        const c = Store.cls, set = cur(c), bmap = byId(); if (!set) return UI.toast("먼저 팀을 편성해 주세요", "info"); const rows = [["팀", "번호", "이름", "성별", "팀장"]];
         set.teams.forEach((t) => t.members.forEach((id) => { const s = bmap.get(id); if (s) rows.push([t.name, s.no, s.name, s.gender === "F" ? "여" : "남", t.leader === id ? "O" : ""]); }));
         U.download(U.fname(c.name, "팀편성", /^팀편성/.test(set.name.replace(/\s/g, "")) ? "" : set.name) + ".csv", U.csv(rows), "text/csv;charset=utf-8");
       },

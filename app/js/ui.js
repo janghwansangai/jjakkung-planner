@@ -323,8 +323,25 @@
   };
 
   /* 오류 신고: 위젯이 있으면 앱 안에서, 없으면(오프라인 등) 기본 브라우저로 신고 페이지 열기 */
-  UI.bugReport = () => {
-    try { if (window.BugReporter && window.BugReporter.open) return window.BugReporter.open(); } catch (e) { /* 아래로 */ }
+  // 보안: 외부 위젯(오류 취합 센터)은 앱 시작 때가 아니라 '오류 신고'를 누를 때만 불러옴
+  let bugLoad = null;
+  const hideBugFab = () => { for (const el of document.body.children) { const fab = el.shadowRoot && el.shadowRoot.querySelector(".fab"); if (fab) { fab.style.display = "none"; return true; } } return false; };
+  const loadBugWidget = () => bugLoad || (bugLoad = new Promise((res, rej) => {
+    if (window.BugReporter) return res();
+    const s = document.createElement("script");
+    s.src = BUG_URL + "?asset=widget.js";
+    s.dataset.app = "seat-select"; s.dataset.version = window.APP_VERSION || "1.0.0"; s.dataset.button = "false";
+    s.onload = () => (window.BugReporter ? res() : rej());
+    s.onerror = () => { bugLoad = null; rej(); };
+    setTimeout(() => { if (!window.BugReporter) { bugLoad = null; rej(); } }, 8000);
+    document.head.appendChild(s);
+  }));
+  UI.bugReport = async () => {
+    try {
+      await loadBugWidget(); hideBugFab();
+      window.BugReporter.setContext({ screen: screenName(UI.page) });
+      return window.BugReporter.open();
+    } catch (e) { /* 위젯을 못 불러오면 브라우저로 */ }
     const url = `${BUG_URL}?app=seat-select&v=${encodeURIComponent(window.APP_VERSION || "1.0.0")}&where=${encodeURIComponent(screenName(UI.page))}`;
     window.open(url, "_blank", "noopener");
   };

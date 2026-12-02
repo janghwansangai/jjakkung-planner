@@ -71,6 +71,8 @@ function createWindow() {
     icon: path.join(__dirname, "build", "icon.png"),
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false },
   });
+  // 보안: 카메라·마이크·위치 등 권한은 모두 거부 (전체 화면·클립보드 쓰기만 허용)
+  win.webContents.session.setPermissionRequestHandler((_wc, perm, cb) => cb(["fullscreen", "clipboard-sanitized-write"].includes(perm)));
   win.loadFile(path.join(__dirname, "..", "app", "index.html"));
   if (process.env.JJ_SELFTEST) { // 빌드 점검용: 창을 띄우지 않고 핵심 기능만 확인 후 종료
     win.webContents.once("did-finish-load", async () => {
