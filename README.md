@@ -234,10 +234,16 @@
   - 맥(유료 Apple 개발자 서명이 없어 자동 설치 불가)·윈도우 포터블: 새 버전을 알려 주고 내려받기 페이지를 열어 줌
   - 웹: 서버에 새 파일을 올리면 다음 접속 때 자동으로 최신 버전
 
-### 새 버전 배포 방법
-1. `package.json`의 `version`을 올립니다 (예: 1.0.0 → 1.1.0). 빌드 때 웹앱의 버전 표시와 오류 신고 버전이 자동으로 맞춰집니다.
-2. `GH_TOKEN=$(gh auth token) npm run release` → GitHub 릴리스(janghwansangai/jjakkung-planner)에 Mac·Windows 파일과 업데이트 정보(latest*.yml)가 올라갑니다.
-3. 이미 설치된 앱들이 다음에 켤 때 새 버전을 알아챕니다.
+### 새 버전 배포 방법 (맥에서, 명령 한 번)
+1. `package.json`의 `version`을 올리고(예: 1.0.2 → 1.0.3) 커밋한 뒤 GitHub에 올립니다(`git push`).
+2. (선택) 새로워진 점을 프로젝트 폴더의 `release-notes.md`에 적어 두면 릴리스 설명에 들어갑니다.
+3. `npm run release` — 아래를 차례로 자동 진행합니다.
+   - 점검: 커밋·푸시가 됐는지, 같은 버전이 이미 공개됐는지 (`npm run release:check`로 점검만 할 수도 있어요)
+   - GitHub에 **초안** 릴리스를 먼저 만들고, 맥·윈도우 파일을 빌드해 그 초안에 올림
+   - 파일 9개(맥 dmg 2 + blockmap 2, 윈도우 설치형·포터블, blockmap, 업데이트 정보 latest*.yml)가 모두 올라갔는지 확인한 뒤에만 **최신 버전으로 공개**
+   - 웹(Cloudflare Pages) 배포 후 실제 주소에서 새 버전이 보이는지 확인 (`--no-web`이면 건너뜀)
+4. 중간에 실패해도 초안으로 남아 사용자·자동 업데이트에는 보이지 않습니다. 원인을 고친 뒤 `npm run release`를 다시 실행하면 그 초안에 이어서 올립니다.
+5. 이미 설치된 앱들이 다음에 켤 때 새 버전을 알아챕니다.
 
 ## 7. 개발자용
 
@@ -263,7 +269,7 @@ npm run dist:mac       # Mac dmg (arm64 + Intel)
 npm run dist:win       # Windows 설치형 + 포터블 exe
 ```
 
-**웹 배포 (Cloudflare Pages)**: `npx wrangler pages deploy app --project-name jjakkung-planner --branch main` → https://jjakkung-planner.pages.dev
+**웹 배포 (Cloudflare Pages)**: `npm run release`에 포함. 웹만 따로 올릴 때는 `npx wrangler@3 pages deploy app --project-name jjakkung-planner --branch main` → https://jjakkung-planner.pages.dev
 - `app/_headers`: 보안 헤더(CSP·HSTS·X-Frame-Options 등)와 캐시 설정. CSP는 오류 신고 위젯(script.google.com)과 내려받기 정보(api.github.com)만 허용
 - 도움말 화면 캡처 다시 만들기: `npx electron scripts/capture-help.js` → `app/help/img/*.jpg`, `app/help/shots.js` (번호 표시 위치 자동 계산)
 **데이터**: 모든 자료는 사용하는 컴퓨터(브라우저)에만 저장되며 외부로 전송되지 않습니다.

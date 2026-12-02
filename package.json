@@ -15,7 +15,8 @@
     "dist": "npm run dist:mac && npm run dist:win",
     "predist:mac": "node scripts/sync-version.js",
     "predist:win": "node scripts/sync-version.js",
-    "release": "node scripts/sync-version.js && electron-builder --mac -c.productName=JjakkungPlanner --publish always && electron-builder --win --publish always"
+    "release": "node scripts/release.js",
+    "release:check": "node scripts/release.js --dry-run"
   },
   "devDependencies": {
     "electron": "45.4.1",
