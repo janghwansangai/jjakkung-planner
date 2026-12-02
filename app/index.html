@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>짝꿍 플래너</title>
+  <meta name="description" content="학생 자리 배치 · 연간 공평 계획 · 버스 좌석 · 모둠 편성 · 1인 1역 배정">
+  <meta name="theme-color" content="#5b5bf0">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 오류 신고 위젯 (오류 취합 센터 · 프로그램 ID: seat-select). 떠 있는 버튼 대신 메뉴에서 BugReporter.open() 호출 -->
+  <script src="https://script.google.com/macros/s/AKfycbxsRD7vRlEP9oKlvlDDPww8cYaDadTTIp1KrqYWSVU5qE5_gUh3bNUskBhHDlXH6FskvA/exec?asset=widget.js" data-app="seat-select" data-version="1.0.0" data-button="false" defer></script>
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar"></aside>
+    <main id="main"><div id="page"></div></main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+  <div id="print-root"></div>
+  <script src="js/version.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/seatmap.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/room.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/pages/rotation.js"></script>
+  <script src="js/pages/plan.js"></script>
+  <script src="js/pages/bus.js"></script>
+  <script src="js/pages/teams.js"></script>
+  <script src="js/pages/roles.js"></script>
+  <script src="js/pages/teacher.js"></script>
+  <script src="js/pages/data.js"></script>
+  <script src="js/pages/help.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

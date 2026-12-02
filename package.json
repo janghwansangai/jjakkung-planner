@@ -1,0 +1,103 @@
+{
+  "name": "jjakkung-planner",
+  "productName": "짝꿍 플래너",
+  "version": "1.0.0",
+  "description": "학생 자리 배치 · 연간 공평 계획 · 버스 좌석 · 모둠 편성 · 역할 배정",
+  "main": "desktop/main.js",
+  "author": "다있쌤 로디",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "web": "python3 -m http.server 8080 --directory app",
+    "dist:mac": "electron-builder --mac -c.productName=JjakkungPlanner --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist": "npm run dist:mac && npm run dist:win",
+    "predist:mac": "node scripts/sync-version.js",
+    "predist:win": "node scripts/sync-version.js",
+    "release": "node scripts/sync-version.js && electron-builder --mac -c.productName=JjakkungPlanner --publish always && electron-builder --win --publish always"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "kr.jjakkung.planner",
+    "productName": "짝꿍 플래너",
+    "copyright": "Jjakkung Planner",
+    "files": [
+      "app/**/*",
+      "desktop/main.js",
+      "desktop/preload.js",
+      "desktop/updater.js",
+      "desktop/build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "desktop/build"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "desktop/build/icon.png",
+      "identity": "-",
+      "artifactName": "JjakkungPlanner-${version}-mac-${arch}.${ext}",
+      "extendInfo": {
+        "CFBundleDisplayName": "짝꿍 플래너"
+      },
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "title": "짝꿍 플래너 ${version}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "desktop/build/icon.png",
+      "executableName": "JjakkungPlanner"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "짝꿍 플래너",
+      "artifactName": "JjakkungPlanner-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "JjakkungPlanner-Portable-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "janghwansangai",
+        "repo": "jjakkung-planner",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "homepage": "https://hwansang.kr/tools"
+}
