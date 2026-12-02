@@ -80,7 +80,7 @@
       const back = document.createElement("div");
       back.className = "modal-back";
       back.innerHTML = `<div class="modal ${size}" role="dialog" aria-modal="true">
-        <div class="modal-head"><h3>${title}</h3><button class="btn btn-ghost btn-icon btn-sm" data-close>${icon("x")}</button></div>
+        <div class="modal-head"><h3>${esc(title)}</h3><button class="btn btn-ghost btn-icon btn-sm" data-close>${icon("x")}</button></div>
         <div class="modal-body">${body}</div>${foot ? `<div class="modal-foot">${foot}</div>` : ""}</div>`;
       $("#modal-root").appendChild(back);
       const close = (v) => { back.remove(); document.removeEventListener("keydown", onKey); onClose && onClose(v); };
@@ -97,7 +97,7 @@
     confirm(msg, { ok = "확인", danger = false, title = "확인" } = {}) {
       return new Promise((res) => {
         const m = this.modal({
-          title, body: `<p style="margin:0;white-space:pre-line">${msg}</p>`,
+          title, body: `<p style="margin:0;white-space:pre-line">${esc(msg)}</p>`,
           foot: `<button class="btn" data-close>취소</button><button class="btn ${danger ? "btn-danger" : "btn-primary"}" data-ok>${ok}</button>`,
           onClose: (v) => res(!!v),
         });
@@ -107,7 +107,7 @@
     prompt(title, value = "", { label = "", placeholder = "", ok = "확인", type = "text" } = {}) {
       return new Promise((res) => {
         const m = this.modal({
-          title, body: `<div class="field">${label ? `<label>${label}</label>` : ""}<input class="input" type="${type}" value="${esc(value)}" placeholder="${esc(placeholder)}" autocomplete="off"></div>`,
+          title, body: `<div class="field">${label ? `<label>${esc(label)}</label>` : ""}<input class="input" type="${type}" value="${esc(value)}" placeholder="${esc(placeholder)}" autocomplete="off"></div>`,
           foot: `<button class="btn" data-close>취소</button><button class="btn btn-primary" data-ok>${ok}</button>`,
           onClose: (v) => res(v == null ? null : v),
         });

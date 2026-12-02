@@ -242,9 +242,9 @@
   }
   function priorityCard(c) {
     const HT = { front: ["앞자리 배려 · 지정 구역", "시력·키 등으로 정한 줄·구역 안에"], sep: ["떨어뜨리기", "짝·모둠·근처 금지"], together: ["함께 앉히기", "도우미 짝, 짝 순환에서 정해진 짝"] };
-    const hard = c.rules.hardPriority || Engine.HARD_DEFAULT;
+    const hard = c.rules.hardPriority && c.rules.hardPriority.length === 3 ? c.rules.hardPriority : (c.rules.hardPriority = Engine.HARD_DEFAULT.slice());
     const arrows = (act, i, n) => `<button class="btn btn-xs btn-icon btn-ghost" data-act="${act}-up" data-i="${i}" ${i === 0 ? "disabled" : ""} title="위로">▲</button><button class="btn btn-xs btn-icon btn-ghost" data-act="${act}-down" data-i="${i}" ${i === n - 1 ? "disabled" : ""} title="아래로">▼</button>`;
-    const soft = c.rules.priority, S = Engine.SOFT;
+    const soft = (c.rules.priority && c.rules.priority.length === 5) ? c.rules.priority : (c.rules.priority = Engine.DEFAULT_PRIORITY.slice()), S = Engine.SOFT;
     const desc = { gender: "남학생·여학생 자리, 남녀 짝 규칙", prevPair: "이전 기록과 같은 짝·모둠 피하기", sameSeat: "앉았던 자리 다시 피하기", leader: "모둠·분단마다 리더 고르게", balance: "앞·뒤·창가·복도 골고루" };
     return `<div class="card"><div class="card-head"><h3>${icon("chart")}조건 우선순위</h3><button class="btn btn-xs btn-ghost" data-act="prio-reset">기본값</button></div>
       <div class="card-body">

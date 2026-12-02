@@ -1,7 +1,7 @@
 {
   "name": "jjakkung-planner",
   "productName": "짝꿍 플래너",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "학생 자리 배치 · 연간 공평 계획 · 버스 좌석 · 모둠 편성 · 역할 배정",
   "main": "desktop/main.js",
   "author": "다있쌤 로디",

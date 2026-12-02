@@ -5,13 +5,16 @@
 학생 명단만 넣으면 **교실 자리, 9개월 연간 자리 계획, 버스 좌석, 모둠·팀, 1인 1역**을 공평하게 자동 배정하는 교사용 프로그램입니다.
 하나의 웹앱 코드(`app/`)로 **웹 · Mac · Windows** 세 가지 버전을 모두 만듭니다.
 
+> 내려받기: https://github.com/janghwansangai/jjakkung-planner/releases/latest
+
 | 버전 | 파일 | 실행 방법 |
 |---|---|---|
-| Mac (Apple Silicon M1~M4) | `dist/JjakkungPlanner-1.0.0-mac-arm64.dmg` | dmg 열기 → 앱을 Applications로 끌기 |
-| Mac (Intel) | `dist/JjakkungPlanner-1.0.0-mac-x64.dmg` | 위와 같음 |
-| Windows 설치형 | `dist/JjakkungPlanner-Setup-1.0.0.exe` | 설치 마법사 실행 |
-| Windows 포터블 | `dist/JjakkungPlanner-Portable-1.0.0.exe` | 설치 없이 바로 실행 (USB 사용 가능) |
-| 웹앱 | `app/` 폴더 | `app/index.html` 더블클릭, 또는 웹 서버에 올리기 |
+| Mac (Apple Silicon M1~M4) | `dist/JjakkungPlanner-1.0.1-mac-arm64.dmg` | dmg 열기 → 앱을 Applications로 끌기 |
+| Mac (Intel) | `dist/JjakkungPlanner-1.0.1-mac-x64.dmg` | 위와 같음 |
+| Windows 설치형 | `dist/JjakkungPlanner-Setup-1.0.1.exe` | 설치 마법사 실행 |
+| Windows 포터블 | `dist/JjakkungPlanner-Portable-1.0.1.exe` | 설치 없이 바로 실행 (USB 사용 가능) |
+| **웹앱 (설치 없이)** | **https://jjakkung-planner.pages.dev** | 브라우저로 바로 접속 (Cloudflare Pages) |
+| 웹앱 직접 실행 | `app/` 폴더 | `app/index.html` 더블클릭, 또는 웹 서버에 올리기 |
 
 > **처음 실행 시 경고**: 코드 서명 인증서(유료)가 없어 경고가 뜹니다.
 > - Mac: 앱 아이콘을 **오른쪽 클릭 → 열기 → 열기**. (또는 시스템 설정 → 개인정보 보호 및 보안 → "확인 없이 열기")
@@ -218,7 +221,7 @@
 
 ## 6. 도움말 · 오류 신고 · 자동 업데이트
 
-- **도움말**(사이드바 ‘도움말’, 데스크톱 F1): 기능별 사용 방법, 자주 묻는 질문, 만든 사람 다있쌤 로디, 유틸리티 다운로드(hwansang.kr/tools)
+- **도움말**(사이드바 ‘도움말’, 데스크톱 F1): Mac·Windows 내려받기 버튼, 만든 사람 다있쌤 로디, 유틸리티 다운로드(hwansang.kr/tools), **따라 해 보기**(실제 상황 예시 6가지), **화면별 설명**(13개 화면 캡처 + 번호 설명, 눌러서 크게 보기), 자주 묻는 질문
 - **오류 신고 · 개선 요청**: 사이드바 🐞, 도움말 화면, 데스크톱 ‘도움말 → 오류 신고’ → 오류 취합 센터(프로그램 ID `seat-select`)로 전송. 학생 화면에서는 숨김
 - **자동 업데이트(데스크톱)**: 켤 때 한 번 새 버전 확인, ‘도움말 → 업데이트 확인’으로 직접 확인
   - 윈도우 설치형: 백그라운드로 내려받고 ‘지금 다시 시작’ 또는 끌 때 설치
@@ -254,7 +257,9 @@ npm run dist:mac       # Mac dmg (arm64 + Intel)
 npm run dist:win       # Windows 설치형 + 포터블 exe
 ```
 
-**웹 배포**: `app/` 폴더를 GitHub Pages · Netlify · 학교 웹서버에 그대로 올리면 됩니다(HTTPS에서는 오프라인 설치형 PWA로 동작).
+**웹 배포 (Cloudflare Pages)**: `npx wrangler pages deploy app --project-name jjakkung-planner --branch main` → https://jjakkung-planner.pages.dev
+- `app/_headers`: 보안 헤더(CSP·HSTS·X-Frame-Options 등)와 캐시 설정. CSP는 오류 신고 위젯(script.google.com)과 내려받기 정보(api.github.com)만 허용
+- 도움말 화면 캡처 다시 만들기: `npx electron scripts/capture-help.js` → `app/help/img/*.jpg`, `app/help/shots.js` (번호 표시 위치 자동 계산)
 **데이터**: 모든 자료는 사용하는 컴퓨터(브라우저)에만 저장되며 외부로 전송되지 않습니다.
 
 > 참고: Mac 앱 번들 이름은 영문(`JjakkungPlanner.app`)입니다. Electron은 번들 경로에 한글이 있으면 시작 시 충돌하기 때문이며, 메뉴·창 제목에는 ‘짝꿍 플래너’로 표시됩니다.

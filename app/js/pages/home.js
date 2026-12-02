@@ -198,7 +198,7 @@
         const c = Store.cls;
         if (c.students.length && !(await UI.confirm("현재 명단을 예시 명단(26명)으로 바꿀까요?", { ok: "바꾸기" }))) return;
         c.students = Store.SAMPLE.map(([name, g], i) => ({ id: U.uid("s"), no: String(i + 1), name, gender: g === "여" ? "F" : "M", leader: [0, 3, 6, 9, 13, 16, 21].includes(i), note: "", active: true }));
-        c.rules = { separate: [], together: [], fixed: [], zones: [] };
+        c.rules = Object.assign(c.rules, { separate: [], together: [], fixed: [], zones: [] });
         c.room.cur = null; c.plan = null;
         Room.fitIfAuto(c); Store.commit(); UI.toast("예시 명단 26명을 불러왔습니다");
       },
@@ -221,7 +221,7 @@
         m.el.querySelector("[data-ok]").onclick = () => {
           const r = parseRoster(ta.value); if (!r.length) return UI.toast("인식된 학생이 없습니다", "err");
           const c = Store.cls; const mode = m.el.querySelector('input[name="pm"]:checked').value;
-          if (mode === "replace") { c.students = []; c.rules = { separate: [], together: [], fixed: [], zones: [] }; c.room.cur = null; }
+          if (mode === "replace") { c.students = []; c.rules = Object.assign(c.rules, { separate: [], together: [], fixed: [], zones: [] }); c.room.cur = null; }
           c.students.push(...r); m.close(); Room.fitIfAuto(c); Store.commit(); UI.toast(`${r.length}명을 가져왔습니다 · 자리 ${SM.capacity(c.layout).total}석`);
         };
       },
