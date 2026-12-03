@@ -1,5 +1,5 @@
 /* 오프라인 캐시 (네트워크 우선, 실패 시 캐시) */
-const CACHE = "jjakkung-v7";
+const CACHE = "jjakkung-v8";
 const FILES = ["./", "index.html", "css/style.css", "fonts/PretendardVariable.woff2", "icons/icon.svg", "manifest.webmanifest",
   "js/util.js", "js/store.js", "js/engine.js", "js/seatmap.js", "js/ui.js", "js/game.js", "js/app.js",
   "js/pages/home.js", "js/pages/room.js", "js/pages/plan.js", "js/pages/rotation.js", "js/pages/bus.js", "js/pages/teams.js", "js/pages/roles.js", "js/pages/teacher.js", "js/pages/data.js", "js/pages/help.js", "js/version.js", "help/shots.js"];

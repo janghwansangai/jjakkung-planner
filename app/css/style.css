@@ -157,6 +157,7 @@ svg.i.fill { fill: currentColor; }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
 /* ---------- Buttons ---------- */
+a.btn { text-decoration: none; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   height: 38px; padding: 0 14px; border-radius: 10px;
@@ -810,6 +811,21 @@ body.present .room-actions .btn-lg { height: 56px; font-size: 18px; padding: 0 2
 .dl-btn small { display: block; font-size: 11.5px; color: var(--muted); }
 .dl-btn > .i { margin-left: auto; color: var(--primary); }
 .help-toc .label { margin-right: 4px; align-self: center; }
+.help-video { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; padding: 16px; margin-bottom: 16px; align-items: center; background: linear-gradient(120deg, var(--primary-weak), var(--surface) 75%); }
+.hv-thumb { position: relative; display: block; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; background: #4f46e5; box-shadow: var(--shadow); }
+.hv-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+.hv-thumb:hover img { transform: scale(1.04); }
+.hv-play { position: absolute; left: 50%; top: 50%; width: 60px; height: 42px; margin: -21px 0 0 -30px; border-radius: 12px; background: rgba(220, 38, 38, .92); box-shadow: 0 4px 14px rgba(0, 0, 0, .3); transition: transform .15s; }
+.hv-play::after { content: ""; position: absolute; left: 24px; top: 12px; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
+.hv-thumb:hover .hv-play { transform: scale(1.08); }
+.hv-len { position: absolute; right: 8px; bottom: 8px; padding: 1px 6px; border-radius: 5px; background: rgba(0, 0, 0, .75); color: #fff; font-size: 11.5px; font-weight: 700; }
+.hv-title { font-size: 17px; font-weight: 850; letter-spacing: -0.02em; margin-bottom: 4px; }
+.hv-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 8px; }
+.hv-ch { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.hv-ch .label { margin-right: 4px; }
+.hv-ch .chip-btn { text-decoration: none; padding: 4px 10px; font-size: 12px; }
+.hv-ch .chip-btn b { color: var(--primary); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .help-video { grid-template-columns: minmax(0, 1fr); } }
 .help-h2 { font-size: 19px; font-weight: 850; letter-spacing: -0.03em; margin: 26px 0 12px; }
 .guide { scroll-margin-top: 16px; }
 .guide-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; }

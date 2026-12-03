@@ -5,6 +5,9 @@
   const WEB = "https://jjakkung-planner.pages.dev";
   const REPO = "janghwansangai/jjakkung-planner";
   const RELEASES = `https://github.com/${REPO}/releases/latest`;
+  const VIDEO = "https://youtu.be/wdWTegsKQH8"; // 소개·사용 방법 영상 (유튜브, 새 탭으로 열기 — 화면에 넣지 않음)
+  const VIDEO_CH = [["0:38", "학생 명단"], ["1:21", "교실 설계"], ["1:48", "자리 배치"], ["2:14", "자리 뽑기 게임"], ["2:42", "저장·인쇄"], ["3:15", "자리 바꾸기"], ["3:36", "연간 계획"], ["4:10", "짝 순환"], ["4:42", "버스 자리"], ["5:04", "모둠·팀"], ["5:22", "1인 1역"], ["5:45", "교사 설정"], ["6:18", "학생 화면"], ["6:36", "기록·백업"]];
+  const vAt = (t) => { const [m, sec] = t.split(":").map(Number); return `${VIDEO}?t=${m * 60 + sec}`; };
   const C = (n) => "①②③④⑤⑥⑦⑧⑨⑩"[n - 1] || n;
   const shots = () => window.HELP_SHOTS || {};
 
@@ -84,6 +87,19 @@
         <div class="actions">
           ${desk && desk.checkUpdate ? `<button class="btn" data-act="update">${icon("refresh")}업데이트 확인</button>` : ""}
           <button class="btn" data-act="bug-report">🐞 오류 신고 · 개선 요청</button>
+        </div>
+      </div>
+
+      <div class="card help-video">
+        <a class="hv-thumb" href="${VIDEO}" target="_blank" rel="noopener" aria-label="소개·사용 방법 영상 보기 (유튜브, 새 탭)"><img src="help/img/video.jpg" alt="짝꿍 플래너 소개 영상" width="640" height="360" decoding="async"><span class="hv-play" aria-hidden="true"></span><span class="hv-len">7:37</span></a>
+        <div class="hv-body">
+          <div class="hv-title">🎬 소개 · 사용 방법 영상</div>
+          <div class="small muted">실제 화면으로 처음부터 따라 해 보세요. 학생 명단 넣기부터 자리 배치, 모둠·역할, 백업까지 7분이면 끝나요.</div>
+          <div class="hv-row">
+            <a class="btn btn-primary btn-sm" href="${VIDEO}" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
+            <span class="help" style="margin:0">새 탭으로 열려요</span>
+          </div>
+          <div class="hv-ch"><span class="label">바로 보기</span>${VIDEO_CH.map(([t, n]) => `<a class="chip-btn" href="${vAt(t)}" target="_blank" rel="noopener"><b>${t}</b> ${n}</a>`).join("")}</div>
         </div>
       </div>
 

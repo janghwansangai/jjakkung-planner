@@ -6,6 +6,8 @@
 하나의 웹앱 코드(`app/`)로 **웹 · Mac · Windows** 세 가지 버전을 모두 만듭니다.
 
 > 내려받기: https://github.com/janghwansangai/jjakkung-planner/releases/latest
+>
+> 🎬 소개 · 사용 방법 영상 (7분 37초): https://youtu.be/wdWTegsKQH8 — 앱의 **도움말** 맨 위에도 영상 카드와 장별 바로 보기 링크가 있습니다. (영상 다시 만들기: [video/README.md](video/README.md))
 
 | 버전 | 파일 | 실행 방법 |
 |---|---|---|
